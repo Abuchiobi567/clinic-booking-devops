@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Test and coverage output
+.pytest_cache/
+.coverage
+reports/
+
+# Build output and logs
+dist/
+logs/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+
+# Never commit secrets
+.env
