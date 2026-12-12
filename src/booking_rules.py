@@ -90,6 +90,10 @@ def validate_appointment_date(appointment_date, today):
     if appointment_date > latest_date:
         raise ValueError("Appointment date must be within 28 days")
 
+    # Monday is 0 and Sunday is 6, so 5 and 6 are the weekend
+    if appointment_date.weekday() >= 5:
+        raise ValueError("The clinic is closed at weekends")
+
     return True
 
 

@@ -19,6 +19,7 @@ The focus of this project is not the size of the application. It shows how a sma
 | Age | Whole number from 0 to 120. |
 | Opening hours | Appointments start on the hour from 09:00 to 16:00 (the clinic closes at 17:00). |
 | Booking window | From today up to 28 days ahead. Past dates are rejected. |
+| Weekend closure | The clinic is closed on Saturday and Sunday (added test-first as change request CR-01). |
 | Priority | `URGENT` if marked urgent; otherwise `PRIORITY` for under 5s and people aged 65+; otherwise `ROUTINE`. |
 | Double booking | A time slot can only be booked once, and a patient can only have one appointment per day. |
 | Cancellation | A cancelled slot becomes free again. |
