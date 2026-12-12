@@ -150,3 +150,21 @@ def test_priority_rejects_an_invalid_age():
 def test_priority_rejects_an_urgent_flag_that_is_not_true_or_false(is_urgent):
     with pytest.raises(ValueError, match="True or False"):
         get_priority(40, is_urgent)
+
+
+# ---------- Weekend closure: the clinic is closed on Saturday and Sunday ----------
+# Added test-first for change request CR-01. Kept as regression tests.
+
+@pytest.mark.regression
+@pytest.mark.parametrize("days_ahead, day_name", [(4, "Friday"), (7, "Monday")])
+def test_weekday_next_to_a_weekend_is_accepted(today, days_ahead, day_name):
+    weekday = today + timedelta(days=days_ahead)
+    assert validate_appointment_date(weekday, today) is True
+
+
+@pytest.mark.regression
+@pytest.mark.parametrize("days_ahead, day_name", [(5, "Saturday"), (6, "Sunday")])
+def test_weekend_appointment_is_rejected(today, days_ahead, day_name):
+    weekend_day = today + timedelta(days=days_ahead)
+    with pytest.raises(ValueError, match="closed at weekends"):
+        validate_appointment_date(weekend_day, today)
