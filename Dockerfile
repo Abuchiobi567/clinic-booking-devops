@@ -1,5 +1,28 @@
+# Docker image for the Community Clinic Appointment Booking component.
+# Running a container executes the full test suite inside a fixed Python
+# environment, so results are the same on any machine.
+
+# Fixed Python version (slim = smaller image with fewer extra packages)
 FROM python:3.11-slim
+
+# Do not write .pyc files and show output straight away in logs
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
 
 WORKDIR /app
 
-CMD ["python", "-c", "print('Hello from the CSY3056 AS1 Docker scaffold. You must adapt this Dockerfile for your own Python component.')"]
+# Install dependencies first so Docker can reuse this layer when only code changes
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy only the files needed to run and test the component
+COPY pytest.ini VERSION ./
+COPY src ./src
+COPY tests ./tests
+
+# Security: run as a normal user instead of root (least privilege)
+RUN useradd --create-home appuser && chown -R appuser /app
+USER appuser
+
+# Default action: run the automated tests
+CMD ["python", "-m", "pytest", "-v"]
