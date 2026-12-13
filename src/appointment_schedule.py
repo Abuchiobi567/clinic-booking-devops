@@ -32,6 +32,11 @@ class AppointmentSchedule:
         self.bookings = {}
         self.next_number = 1
 
+        # Simple metrics for monitoring how the booking service is behaving
+        self.accepted_count = 0
+        self.rejected_count = 0
+        self.rejection_reasons = {}
+
     def book(self, patient_id, age, appointment_date, hour, is_urgent=False):
         """
         Try to book an appointment.
@@ -52,6 +57,7 @@ class AppointmentSchedule:
         except ValueError as error:
             # Log only the reason, never the raw input, to keep the log safe
             logger.warning("Booking rejected: %s", error)
+            self.record_rejection(str(error))
             raise
 
         reference = f"APT-{self.next_number:04d}"
@@ -65,6 +71,7 @@ class AppointmentSchedule:
             "priority": priority,
         }
         self.bookings[reference] = booking
+        self.accepted_count += 1
 
         logger.info(
             "Booking %s confirmed: patient %s on %s at %02d:00 (%s)",
@@ -94,6 +101,30 @@ class AppointmentSchedule:
             if booking["patient_id"] == patient_id and booking["date"] == appointment_date:
                 return True
         return False
+
+    def record_rejection(self, reason):
+        """Count a rejected request and its reason."""
+        self.rejected_count += 1
+        self.rejection_reasons[reason] = self.rejection_reasons.get(reason, 0) + 1
+
+    def get_summary(self):
+        """
+        Return monitoring figures for all booking requests so far.
+        The rejection rate is a percentage rounded to one decimal place.
+        """
+        total_requests = self.accepted_count + self.rejected_count
+        if total_requests == 0:
+            rejection_rate = 0.0
+        else:
+            rejection_rate = round(self.rejected_count / total_requests * 100, 1)
+
+        return {
+            "total_requests": total_requests,
+            "accepted": self.accepted_count,
+            "rejected": self.rejected_count,
+            "rejection_rate": rejection_rate,
+            "rejection_reasons": dict(self.rejection_reasons),
+        }
 
     def get_bookings_for_day(self, appointment_date):
         """Return the bookings for one day, earliest first."""
