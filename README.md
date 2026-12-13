@@ -35,11 +35,12 @@ Invalid requests raise a `ValueError` with a short, clear reason.
 clinic-booking-devops/
 ├── src/
 │   ├── booking_rules.py          # one function per business rule
-│   └── appointment_schedule.py   # applies the rules, stores bookings, logs decisions
+│   ├── appointment_schedule.py   # applies the rules, stores bookings, logs decisions
+│   └── booking_demo.py           # sample run that writes logs/booking.log and a summary
 ├── tests/
 │   ├── conftest.py               # shared fixtures (fixed "today" date)
 │   ├── unit/                     # tests for each rule, including boundary values
-│   └── integration/              # tests for multi-step booking workflows
+│   └── integration/              # tests for multi-step workflows, metrics and the demo
 ├── scripts/
 │   └── build_release.py          # creates the versioned release ZIP and checksum
 ├── Jenkinsfile                   # CI/CD pipeline (pipeline as code)
@@ -95,8 +96,9 @@ python scripts/build_release.py                                # build dist/clin
 ## 5. Run with Docker
 
 ```bash
-docker build -t clinic-booking:1.0.0 .
-docker run --rm clinic-booking:1.0.0
+docker build -t clinic-booking:1.1.0 .
+docker run --rm clinic-booking:1.1.0                          # run the tests
+docker run --rm clinic-booking:1.1.0 python -m src.booking_demo   # run the demo
 ```
 
 The container runs the full test suite inside a fixed Python 3.11 environment, as a non-root user.
@@ -145,9 +147,34 @@ and `venv/bin/python` with `venv\Scripts\python`.
 
 ---
 
-## 8. Security and privacy
+## 8. Monitoring and logging
+
+Run the demo to see the component working and the evidence it produces:
+
+```bash
+python -m src.booking_demo
+```
+
+The demo sends 12 sample requests (made-up patient IDs) through the component. It:
+
+- writes every decision to the console and to `logs/booking.log` (`INFO` = accepted, `WARNING` = rejected),
+- prints a summary: total requests, accepted, rejected, **rejection rate** and the reasons,
+- writes an `ALERT` line if the rejection rate is above 30%.
+
+The rejection rate works like the error-rate metric used in monitoring tools such as Prometheus and Grafana.
+A sudden rise tells the team to read the log and find out which rule is rejecting the requests.
+
+---
+
+## 9. Security and privacy
 
 - No passwords, tokens or real personal data are stored in this repository.
 - Patient IDs are pseudonymous (`P0042`), not names.
 - Logs record reasons only, never the raw input that was rejected.
 - The Docker container runs as a non-root user.
+
+---
+
+## 10. Evidence
+
+Screenshots of Jenkins builds, the archived release, Docker and the logs are in the `evidence/` folder.
