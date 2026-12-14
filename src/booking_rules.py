@@ -6,7 +6,7 @@ an invalid value raises ValueError with a short, fixed message.
 Fixed messages make rejections easy to count and never echo user input.
 """
 
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 
 # Clinic opening times: appointments start on the hour from 09:00 to 16:00
 FIRST_HOUR = 9
@@ -80,6 +80,11 @@ def validate_appointment_date(appointment_date, today):
     Check the appointment date against today's date.
     'today' is passed in so tests can use a fixed date instead of the real clock.
     """
+    # In Python a datetime is also a date, so check for a time first.
+    # Without this, comparing it with today crashes instead of giving a clear reason.
+    if isinstance(appointment_date, datetime):
+        raise ValueError("Appointment date must be a date without a time")
+
     if not isinstance(appointment_date, date):
         raise ValueError("Appointment date must be a date")
 
