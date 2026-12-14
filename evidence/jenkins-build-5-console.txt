@@ -1,0 +1,410 @@
+Started by user Abuchi john obi
+Obtained Jenkinsfile from git https://github.com/Abuchiobi567/clinic-booking-devops.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /Users/john/.jenkins/workspace/clinic-booking-pipeline
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+ > git rev-parse --resolve-git-dir /Users/john/.jenkins/workspace/clinic-booking-pipeline/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url https://github.com/Abuchiobi567/clinic-booking-devops.git # timeout=10
+Fetching upstream changes from https://github.com/Abuchiobi567/clinic-booking-devops.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.56.1'
+ > git fetch --tags --force --progress -- https://github.com/Abuchiobi567/clinic-booking-devops.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+Checking out Revision 7a3475c19df740a29fc0f16852595de5f84c109f (refs/remotes/origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 7a3475c19df740a29fc0f16852595de5f84c109f # timeout=10
+Commit message: "Record the Git commit in the release info"
+ > git rev-list --no-walk 54f320b698f1f63b66b3c14196fa9c3ee27def2b # timeout=10
+[Pipeline] sh
++ git log -1 --oneline
+7a3475c Record the Git commit in the release info
+[Pipeline] script
+[Pipeline] {
+[Pipeline] readFile
+[Pipeline] sh
++ git rev-parse --short HEAD
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] echo
+Building clinic-booking version 1.1.0, build #5
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Setup Environment)
+[Pipeline] sh
++ rm -rf venv reports dist
+[Pipeline] sh
++ python3 -m venv venv
+[Pipeline] sh
++ venv/bin/python -m pip install --quiet --upgrade pip
+[Pipeline] sh
++ venv/bin/python -m pip install --quiet -r requirements.txt
+[Pipeline] sh
++ venv/bin/python --version
+Python 3.15.2
+[Pipeline] sh
++ mkdir -p reports
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Unit Tests)
+[Pipeline] sh
++ venv/bin/python -m pytest tests/unit -v --junitxml=reports/unit-tests.xml
+============================= test session starts ==============================
+platform darwin -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/john/.jenkins/workspace/clinic-booking-pipeline/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/john/.jenkins/workspace/clinic-booking-pipeline
+configfile: pytest.ini
+plugins: cov-7.1.0
+collecting ... collected 57 items
+
+tests/unit/test_booking_rules.py::test_valid_patient_ids_are_accepted[P0001] PASSED [  1%]
+tests/unit/test_booking_rules.py::test_valid_patient_ids_are_accepted[P1234] PASSED [  3%]
+tests/unit/test_booking_rules.py::test_valid_patient_ids_are_accepted[P9999] PASSED [  5%]
+tests/unit/test_booking_rules.py::test_badly_formatted_patient_ids_are_rejected[P123] PASSED [  7%]
+tests/unit/test_booking_rules.py::test_badly_formatted_patient_ids_are_rejected[P12345] PASSED [  8%]
+tests/unit/test_booking_rules.py::test_badly_formatted_patient_ids_are_rejected[p1234] PASSED [ 10%]
+tests/unit/test_booking_rules.py::test_badly_formatted_patient_ids_are_rejected[X1234] PASSED [ 12%]
+tests/unit/test_booking_rules.py::test_badly_formatted_patient_ids_are_rejected[P12a4] PASSED [ 14%]
+tests/unit/test_booking_rules.py::test_badly_formatted_patient_ids_are_rejected[P 123] PASSED [ 15%]
+tests/unit/test_booking_rules.py::test_badly_formatted_patient_ids_are_rejected[] PASSED [ 17%]
+tests/unit/test_booking_rules.py::test_patient_id_that_is_not_text_is_rejected[None] PASSED [ 19%]
+tests/unit/test_booking_rules.py::test_patient_id_that_is_not_text_is_rejected[1234] PASSED [ 21%]
+tests/unit/test_booking_rules.py::test_ages_inside_the_range_are_accepted[0] PASSED [ 22%]
+tests/unit/test_booking_rules.py::test_ages_inside_the_range_are_accepted[1] PASSED [ 24%]
+tests/unit/test_booking_rules.py::test_ages_inside_the_range_are_accepted[40] PASSED [ 26%]
+tests/unit/test_booking_rules.py::test_ages_inside_the_range_are_accepted[119] PASSED [ 28%]
+tests/unit/test_booking_rules.py::test_ages_inside_the_range_are_accepted[120] PASSED [ 29%]
+tests/unit/test_booking_rules.py::test_ages_just_outside_the_range_are_rejected[-1] PASSED [ 31%]
+tests/unit/test_booking_rules.py::test_ages_just_outside_the_range_are_rejected[121] PASSED [ 33%]
+tests/unit/test_booking_rules.py::test_age_that_is_not_a_whole_number_is_rejected[30.5] PASSED [ 35%]
+tests/unit/test_booking_rules.py::test_age_that_is_not_a_whole_number_is_rejected[30] PASSED [ 36%]
+tests/unit/test_booking_rules.py::test_age_that_is_not_a_whole_number_is_rejected[None] PASSED [ 38%]
+tests/unit/test_booking_rules.py::test_age_that_is_not_a_whole_number_is_rejected[True] PASSED [ 40%]
+tests/unit/test_booking_rules.py::test_hour_boundaries[8-False] PASSED   [ 42%]
+tests/unit/test_booking_rules.py::test_hour_boundaries[9-True] PASSED    [ 43%]
+tests/unit/test_booking_rules.py::test_hour_boundaries[10-True] PASSED   [ 45%]
+tests/unit/test_booking_rules.py::test_hour_boundaries[15-True] PASSED   [ 47%]
+tests/unit/test_booking_rules.py::test_hour_boundaries[16-True] PASSED   [ 49%]
+tests/unit/test_booking_rules.py::test_hour_boundaries[17-False] PASSED  [ 50%]
+tests/unit/test_booking_rules.py::test_hour_that_is_not_a_whole_number_is_rejected[9.5] PASSED [ 52%]
+tests/unit/test_booking_rules.py::test_hour_that_is_not_a_whole_number_is_rejected[9] PASSED [ 54%]
+tests/unit/test_booking_rules.py::test_hour_that_is_not_a_whole_number_is_rejected[None] PASSED [ 56%]
+tests/unit/test_booking_rules.py::test_hour_that_is_not_a_whole_number_is_rejected[False] PASSED [ 57%]
+tests/unit/test_booking_rules.py::test_appointment_today_is_accepted PASSED [ 59%]
+tests/unit/test_booking_rules.py::test_appointment_on_the_last_allowed_day_is_accepted PASSED [ 61%]
+tests/unit/test_booking_rules.py::test_appointment_in_the_past_is_rejected PASSED [ 63%]
+tests/unit/test_booking_rules.py::test_appointment_too_far_ahead_is_rejected PASSED [ 64%]
+tests/unit/test_booking_rules.py::test_appointment_date_that_is_not_a_date_is_rejected[2027-01-12] PASSED [ 66%]
+tests/unit/test_booking_rules.py::test_appointment_date_that_is_not_a_date_is_rejected[None] PASSED [ 68%]
+tests/unit/test_booking_rules.py::test_priority_for_non_urgent_patients[0-PRIORITY] PASSED [ 70%]
+tests/unit/test_booking_rules.py::test_priority_for_non_urgent_patients[4-PRIORITY] PASSED [ 71%]
+tests/unit/test_booking_rules.py::test_priority_for_non_urgent_patients[5-ROUTINE] PASSED [ 73%]
+tests/unit/test_booking_rules.py::test_priority_for_non_urgent_patients[40-ROUTINE] PASSED [ 75%]
+tests/unit/test_booking_rules.py::test_priority_for_non_urgent_patients[64-ROUTINE] PASSED [ 77%]
+tests/unit/test_booking_rules.py::test_priority_for_non_urgent_patients[65-PRIORITY] PASSED [ 78%]
+tests/unit/test_booking_rules.py::test_priority_for_non_urgent_patients[120-PRIORITY] PASSED [ 80%]
+tests/unit/test_booking_rules.py::test_urgent_cases_are_always_urgent[4] PASSED [ 82%]
+tests/unit/test_booking_rules.py::test_urgent_cases_are_always_urgent[40] PASSED [ 84%]
+tests/unit/test_booking_rules.py::test_urgent_cases_are_always_urgent[65] PASSED [ 85%]
+tests/unit/test_booking_rules.py::test_priority_rejects_an_invalid_age PASSED [ 87%]
+tests/unit/test_booking_rules.py::test_priority_rejects_an_urgent_flag_that_is_not_true_or_false[yes] PASSED [ 89%]
+tests/unit/test_booking_rules.py::test_priority_rejects_an_urgent_flag_that_is_not_true_or_false[1] PASSED [ 91%]
+tests/unit/test_booking_rules.py::test_priority_rejects_an_urgent_flag_that_is_not_true_or_false[None] PASSED [ 92%]
+tests/unit/test_booking_rules.py::test_weekday_next_to_a_weekend_is_accepted[4-Friday] PASSED [ 94%]
+tests/unit/test_booking_rules.py::test_weekday_next_to_a_weekend_is_accepted[7-Monday] PASSED [ 96%]
+tests/unit/test_booking_rules.py::test_weekend_appointment_is_rejected[5-Saturday] PASSED [ 98%]
+tests/unit/test_booking_rules.py::test_weekend_appointment_is_rejected[6-Sunday] PASSED [100%]
+
+- generated xml file: /Users/john/.jenkins/workspace/clinic-booking-pipeline/reports/unit-tests.xml -
+============================== 57 passed in 0.03s ==============================
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Integration Tests)
+[Pipeline] sh
++ venv/bin/python -m pytest tests/integration -v --junitxml=reports/integration-tests.xml
+============================= test session starts ==============================
+platform darwin -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/john/.jenkins/workspace/clinic-booking-pipeline/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/john/.jenkins/workspace/clinic-booking-pipeline
+configfile: pytest.ini
+plugins: cov-7.1.0
+collecting ... collected 18 items
+
+tests/integration/test_booking_demo.py::test_next_weekday_skips_the_weekend PASSED [  5%]
+tests/integration/test_booking_demo.py::test_next_saturday_from_a_saturday_is_one_week_later PASSED [ 11%]
+tests/integration/test_booking_demo.py::test_demo_produces_the_expected_summary PASSED [ 16%]
+tests/integration/test_booking_demo.py::test_demo_raises_an_alert_when_rejection_rate_is_high PASSED [ 22%]
+tests/integration/test_booking_demo.py::test_summary_is_printed_in_a_readable_format PASSED [ 27%]
+tests/integration/test_booking_workflow.py::test_schedule_uses_the_real_date_when_no_date_is_given PASSED [ 33%]
+tests/integration/test_booking_workflow.py::test_valid_booking_is_stored_with_reference_and_priority PASSED [ 38%]
+tests/integration/test_booking_workflow.py::test_references_increase_for_each_booking PASSED [ 44%]
+tests/integration/test_booking_workflow.py::test_double_booking_is_rejected_and_first_booking_is_kept PASSED [ 50%]
+tests/integration/test_booking_workflow.py::test_patient_cannot_book_twice_on_the_same_day PASSED [ 55%]
+tests/integration/test_booking_workflow.py::test_patient_can_book_on_different_days PASSED [ 61%]
+tests/integration/test_booking_workflow.py::test_cancelled_slot_can_be_booked_again PASSED [ 66%]
+tests/integration/test_booking_workflow.py::test_cancelling_an_unknown_reference_is_rejected PASSED [ 72%]
+tests/integration/test_booking_workflow.py::test_invalid_request_is_not_stored PASSED [ 77%]
+tests/integration/test_booking_workflow.py::test_day_list_is_sorted_by_hour PASSED [ 83%]
+tests/integration/test_booking_workflow.py::test_decisions_are_logged_without_raw_input PASSED [ 88%]
+tests/integration/test_booking_workflow.py::test_summary_is_empty_before_any_requests PASSED [ 94%]
+tests/integration/test_booking_workflow.py::test_summary_counts_accepted_and_rejected_requests PASSED [100%]
+
+- generated xml file: /Users/john/.jenkins/workspace/clinic-booking-pipeline/reports/integration-tests.xml -
+============================== 18 passed in 0.02s ==============================
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Coverage Gate)
+[Pipeline] sh
++ venv/bin/python -m pytest -q --cov=src --cov-report=term-missing --cov-report=xml:reports/coverage.xml --cov-fail-under=90
+........................................................................ [ 96%]
+...                                                                      [100%]
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.15.2-final-0 _______________
+
+Name                          Stmts   Miss  Cover   Missing
+-----------------------------------------------------------
+src/__init__.py                   0      0   100%
+src/appointment_schedule.py      66      0   100%
+src/booking_demo.py              51      5    90%   65, 103-104, 112-113
+src/booking_rules.py             55      0   100%
+-----------------------------------------------------------
+TOTAL                           172      5    97%
+Coverage XML written to file reports/coverage.xml
+Required test coverage of 90% reached. Total coverage: 97.09%
+75 passed in 0.05s
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Security Scan)
+[Pipeline] sh
++ venv/bin/python -m bandit -r src scripts -ll
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[main]	INFO	running on Python 3.15.2
+Run started:2026-12-14 05:38:47.904382+00:00
+
+Test results:
+	No issues identified.
+
+Code scanned:
+	Total lines of code: 333
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+Files skipped (0):
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Package Release)
+[Pipeline] sh
++ venv/bin/python scripts/build_release.py
+Release created: dist/clinic-booking-1.1.0.zip
+SHA-256: 95b700f272ab04b9b68594b35878a7120c501e21432c0b7aa545d261f4cf083d
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Archive Release)
+[Pipeline] archiveArtifacts
+Archiving artifacts
+Recording fingerprints
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Docker Build and Run)
+[Pipeline] sh
++ docker build -t clinic-booking:1.1.0 -t clinic-booking:build-5 .
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 965B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 0.9s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 249B done
+#3 DONE 0.0s
+
+#4 [1/8] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#4 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 1.36kB done
+#5 DONE 0.0s
+
+#6 [2/8] WORKDIR /app
+#6 CACHED
+
+#7 [3/8] COPY requirements.txt .
+#7 CACHED
+
+#8 [6/8] COPY src ./src
+#8 CACHED
+
+#9 [4/8] RUN pip install --no-cache-dir -r requirements.txt
+#9 CACHED
+
+#10 [5/8] COPY pytest.ini VERSION ./
+#10 CACHED
+
+#11 [7/8] COPY tests ./tests
+#11 CACHED
+
+#12 [8/8] RUN useradd --create-home appuser && chown -R appuser /app
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:d0a2ce46f793ee9f3b6158f89cdc0c66688189224eaa633d6e8c3604f278e603 done
+#13 exporting config sha256:5c39af66f51cdd6a6e2b3c67551b59cc7c56124f8c83e20717c022a7594d18e1 done
+#13 exporting attestation manifest sha256:24545f25b9b8ad4edaad1255d3ad03e15bc2a51e1082cf75ec6df096a52e5323 done
+#13 exporting manifest list sha256:69a62398824c615bf0a7f0dda097e034d590ac5f643e4becb1089119c7cad40c done
+#13 naming to docker.io/library/clinic-booking:1.1.0 done
+#13 unpacking to docker.io/library/clinic-booking:1.1.0 done
+#13 naming to docker.io/library/clinic-booking:build-5 done
+#13 unpacking to docker.io/library/clinic-booking:build-5 done
+#13 DONE 0.0s
+[Pipeline] sh
++ docker run --rm clinic-booking:build-5
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /app
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0
+collecting ... collected 75 items
+
+tests/integration/test_booking_demo.py::test_next_weekday_skips_the_weekend PASSED [  1%]
+tests/integration/test_booking_demo.py::test_next_saturday_from_a_saturday_is_one_week_later PASSED [  2%]
+tests/integration/test_booking_demo.py::test_demo_produces_the_expected_summary PASSED [  4%]
+tests/integration/test_booking_demo.py::test_demo_raises_an_alert_when_rejection_rate_is_high PASSED [  5%]
+tests/integration/test_booking_demo.py::test_summary_is_printed_in_a_readable_format PASSED [  6%]
+tests/integration/test_booking_workflow.py::test_schedule_uses_the_real_date_when_no_date_is_given PASSED [  8%]
+tests/integration/test_booking_workflow.py::test_valid_booking_is_stored_with_reference_and_priority PASSED [  9%]
+tests/integration/test_booking_workflow.py::test_references_increase_for_each_booking PASSED [ 10%]
+tests/integration/test_booking_workflow.py::test_double_booking_is_rejected_and_first_booking_is_kept PASSED [ 12%]
+tests/integration/test_booking_workflow.py::test_patient_cannot_book_twice_on_the_same_day PASSED [ 13%]
+tests/integration/test_booking_workflow.py::test_patient_can_book_on_different_days PASSED [ 14%]
+tests/integration/test_booking_workflow.py::test_cancelled_slot_can_be_booked_again PASSED [ 16%]
+tests/integration/test_booking_workflow.py::test_cancelling_an_unknown_reference_is_rejected PASSED [ 17%]
+tests/integration/test_booking_workflow.py::test_invalid_request_is_not_stored PASSED [ 18%]
+tests/integration/test_booking_workflow.py::test_day_list_is_sorted_by_hour PASSED [ 20%]
+tests/integration/test_booking_workflow.py::test_decisions_are_logged_without_raw_input PASSED [ 21%]
+tests/integration/test_booking_workflow.py::test_summary_is_empty_before_any_requests PASSED [ 22%]
+tests/integration/test_booking_workflow.py::test_summary_counts_accepted_and_rejected_requests PASSED [ 24%]
+tests/unit/test_booking_rules.py::test_valid_patient_ids_are_accepted[P0001] PASSED [ 25%]
+tests/unit/test_booking_rules.py::test_valid_patient_ids_are_accepted[P1234] PASSED [ 26%]
+tests/unit/test_booking_rules.py::test_valid_patient_ids_are_accepted[P9999] PASSED [ 28%]
+tests/unit/test_booking_rules.py::test_badly_formatted_patient_ids_are_rejected[P123] PASSED [ 29%]
+tests/unit/test_booking_rules.py::test_badly_formatted_patient_ids_are_rejected[P12345] PASSED [ 30%]
+tests/unit/test_booking_rules.py::test_badly_formatted_patient_ids_are_rejected[p1234] PASSED [ 32%]
+tests/unit/test_booking_rules.py::test_badly_formatted_patient_ids_are_rejected[X1234] PASSED [ 33%]
+tests/unit/test_booking_rules.py::test_badly_formatted_patient_ids_are_rejected[P12a4] PASSED [ 34%]
+tests/unit/test_booking_rules.py::test_badly_formatted_patient_ids_are_rejected[P 123] PASSED [ 36%]
+tests/unit/test_booking_rules.py::test_badly_formatted_patient_ids_are_rejected[] PASSED [ 37%]
+tests/unit/test_booking_rules.py::test_patient_id_that_is_not_text_is_rejected[None] PASSED [ 38%]
+tests/unit/test_booking_rules.py::test_patient_id_that_is_not_text_is_rejected[1234] PASSED [ 40%]
+tests/unit/test_booking_rules.py::test_ages_inside_the_range_are_accepted[0] PASSED [ 41%]
+tests/unit/test_booking_rules.py::test_ages_inside_the_range_are_accepted[1] PASSED [ 42%]
+tests/unit/test_booking_rules.py::test_ages_inside_the_range_are_accepted[40] PASSED [ 44%]
+tests/unit/test_booking_rules.py::test_ages_inside_the_range_are_accepted[119] PASSED [ 45%]
+tests/unit/test_booking_rules.py::test_ages_inside_the_range_are_accepted[120] PASSED [ 46%]
+tests/unit/test_booking_rules.py::test_ages_just_outside_the_range_are_rejected[-1] PASSED [ 48%]
+tests/unit/test_booking_rules.py::test_ages_just_outside_the_range_are_rejected[121] PASSED [ 49%]
+tests/unit/test_booking_rules.py::test_age_that_is_not_a_whole_number_is_rejected[30.5] PASSED [ 50%]
+tests/unit/test_booking_rules.py::test_age_that_is_not_a_whole_number_is_rejected[30] PASSED [ 52%]
+tests/unit/test_booking_rules.py::test_age_that_is_not_a_whole_number_is_rejected[None] PASSED [ 53%]
+tests/unit/test_booking_rules.py::test_age_that_is_not_a_whole_number_is_rejected[True] PASSED [ 54%]
+tests/unit/test_booking_rules.py::test_hour_boundaries[8-False] PASSED   [ 56%]
+tests/unit/test_booking_rules.py::test_hour_boundaries[9-True] PASSED    [ 57%]
+tests/unit/test_booking_rules.py::test_hour_boundaries[10-True] PASSED   [ 58%]
+tests/unit/test_booking_rules.py::test_hour_boundaries[15-True] PASSED   [ 60%]
+tests/unit/test_booking_rules.py::test_hour_boundaries[16-True] PASSED   [ 61%]
+tests/unit/test_booking_rules.py::test_hour_boundaries[17-False] PASSED  [ 62%]
+tests/unit/test_booking_rules.py::test_hour_that_is_not_a_whole_number_is_rejected[9.5] PASSED [ 64%]
+tests/unit/test_booking_rules.py::test_hour_that_is_not_a_whole_number_is_rejected[9] PASSED [ 65%]
+tests/unit/test_booking_rules.py::test_hour_that_is_not_a_whole_number_is_rejected[None] PASSED [ 66%]
+tests/unit/test_booking_rules.py::test_hour_that_is_not_a_whole_number_is_rejected[False] PASSED [ 68%]
+tests/unit/test_booking_rules.py::test_appointment_today_is_accepted PASSED [ 69%]
+tests/unit/test_booking_rules.py::test_appointment_on_the_last_allowed_day_is_accepted PASSED [ 70%]
+tests/unit/test_booking_rules.py::test_appointment_in_the_past_is_rejected PASSED [ 72%]
+tests/unit/test_booking_rules.py::test_appointment_too_far_ahead_is_rejected PASSED [ 73%]
+tests/unit/test_booking_rules.py::test_appointment_date_that_is_not_a_date_is_rejected[2027-01-12] PASSED [ 74%]
+tests/unit/test_booking_rules.py::test_appointment_date_that_is_not_a_date_is_rejected[None] PASSED [ 76%]
+tests/unit/test_booking_rules.py::test_priority_for_non_urgent_patients[0-PRIORITY] PASSED [ 77%]
+tests/unit/test_booking_rules.py::test_priority_for_non_urgent_patients[4-PRIORITY] PASSED [ 78%]
+tests/unit/test_booking_rules.py::test_priority_for_non_urgent_patients[5-ROUTINE] PASSED [ 80%]
+tests/unit/test_booking_rules.py::test_priority_for_non_urgent_patients[40-ROUTINE] PASSED [ 81%]
+tests/unit/test_booking_rules.py::test_priority_for_non_urgent_patients[64-ROUTINE] PASSED [ 82%]
+tests/unit/test_booking_rules.py::test_priority_for_non_urgent_patients[65-PRIORITY] PASSED [ 84%]
+tests/unit/test_booking_rules.py::test_priority_for_non_urgent_patients[120-PRIORITY] PASSED [ 85%]
+tests/unit/test_booking_rules.py::test_urgent_cases_are_always_urgent[4] PASSED [ 86%]
+tests/unit/test_booking_rules.py::test_urgent_cases_are_always_urgent[40] PASSED [ 88%]
+tests/unit/test_booking_rules.py::test_urgent_cases_are_always_urgent[65] PASSED [ 89%]
+tests/unit/test_booking_rules.py::test_priority_rejects_an_invalid_age PASSED [ 90%]
+tests/unit/test_booking_rules.py::test_priority_rejects_an_urgent_flag_that_is_not_true_or_false[yes] PASSED [ 92%]
+tests/unit/test_booking_rules.py::test_priority_rejects_an_urgent_flag_that_is_not_true_or_false[1] PASSED [ 93%]
+tests/unit/test_booking_rules.py::test_priority_rejects_an_urgent_flag_that_is_not_true_or_false[None] PASSED [ 94%]
+tests/unit/test_booking_rules.py::test_weekday_next_to_a_weekend_is_accepted[4-Friday] PASSED [ 96%]
+tests/unit/test_booking_rules.py::test_weekday_next_to_a_weekend_is_accepted[7-Monday] PASSED [ 97%]
+tests/unit/test_booking_rules.py::test_weekend_appointment_is_rejected[5-Saturday] PASSED [ 98%]
+tests/unit/test_booking_rules.py::test_weekend_appointment_is_rejected[6-Sunday] PASSED [100%]
+
+============================== 75 passed in 0.04s ==============================
+[Pipeline] sh
++ docker images clinic-booking
+IMAGE                    ID             DISK USAGE   CONTENT SIZE   EXTRA
+clinic-booking:1.0.0     0c14bf8ea580        246MB         52.7MB        
+clinic-booking:1.1.0     69a62398824c        246MB         52.7MB        
+clinic-booking:build-1   ec5b1813e684        246MB         52.7MB        
+clinic-booking:build-3   0c14bf8ea580        246MB         52.7MB        
+clinic-booking:build-4   a37515f533b9        246MB         52.7MB        
+clinic-booking:build-5   69a62398824c        246MB         52.7MB        
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] junit
+Recording test results
+[Checks API] No suitable checks publisher found.
+[Pipeline] archiveArtifacts
+Archiving artifacts
+[Pipeline] echo
+SUCCESS: clinic-booking 1.1.0 passed all stages. Image: clinic-booking:build-5
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS

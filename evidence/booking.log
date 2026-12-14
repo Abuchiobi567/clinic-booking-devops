@@ -1,0 +1,13 @@
+2026-12-14 05:41:35,085 INFO    Booking APT-0001 confirmed: patient P0001 on 2026-12-15 at 09:00 (ROUTINE)
+2026-12-14 05:41:35,085 INFO    Booking APT-0002 confirmed: patient P0002 on 2026-12-15 at 10:00 (PRIORITY)
+2026-12-14 05:41:35,085 INFO    Booking APT-0003 confirmed: patient P0003 on 2026-12-15 at 11:00 (URGENT)
+2026-12-14 05:41:35,085 WARNING Booking rejected: This time slot is already booked
+2026-12-14 05:41:35,085 WARNING Booking rejected: Patient already has an appointment on this day
+2026-12-14 05:41:35,085 WARNING Booking rejected: The clinic is closed at weekends
+2026-12-14 05:41:35,085 WARNING Booking rejected: Hour must be between 9 and 16
+2026-12-14 05:41:35,085 WARNING Booking rejected: Patient ID must be P followed by 4 digits
+2026-12-14 05:41:35,085 WARNING Booking rejected: Appointment date cannot be in the past
+2026-12-14 05:41:35,085 INFO    Booking APT-0004 confirmed: patient P0008 on 2026-12-16 at 12:00 (ROUTINE)
+2026-12-14 05:41:35,085 INFO    Booking APT-0005 confirmed: patient P0009 on 2026-12-16 at 16:00 (PRIORITY)
+2026-12-14 05:41:35,085 WARNING Booking rejected: This time slot is already booked
+2026-12-14 05:41:35,085 WARNING ALERT: rejection rate 58.3% is above the 30.0% threshold

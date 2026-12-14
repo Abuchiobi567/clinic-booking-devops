@@ -1,0 +1,14 @@
+* 7a3475c Record the Git commit in the release info
+*   54f320b Merge pull request #1 from Abuchiobi567/feature/booking-summary-metrics
+|\  
+| * 5382349 Add booking demo with log file and rejection rate alert, bump version to 1.1.0
+| * f70da59 Add booking summary metrics to the schedule
+|/  
+* c32eeb9 Implement weekend closure rule (CR-01)
+* 803e3c9 Add failing tests for weekend closure rule (CR-01)
+* 449faef Add Jenkins pipeline, Dockerfile and setup README
+* 61b7691 Add release packaging script with version check and SHA-256 checksum
+* d5b96e7 Add appointment schedule with decision logging and integration tests
+* f346baa Implement appointment booking rules with boundary-focused unit tests
+* 9164040 Add project configuration: pinned dependencies, pytest settings, .gitignore and VERSION
+* 3e67c0c Import CSY3056 AS1 scaffold as starting point
