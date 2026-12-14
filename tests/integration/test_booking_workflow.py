@@ -119,3 +119,28 @@ def test_decisions_are_logged_without_raw_input(schedule, tuesday, caplog):
     assert "Booking rejected: Patient ID must be P followed by 4 digits" in caplog.text
     # The rejected input looked like a real name; it must not appear in the log
     assert "Jane Smith" not in caplog.text
+
+
+# ---------- Monitoring summary ----------
+
+def test_summary_is_empty_before_any_requests(schedule):
+    summary = schedule.get_summary()
+
+    assert summary["total_requests"] == 0
+    assert summary["rejection_rate"] == 0.0
+
+
+def test_summary_counts_accepted_and_rejected_requests(schedule, tuesday):
+    schedule.book("P0001", age=40, appointment_date=tuesday, hour=9)
+    schedule.book("P0002", age=40, appointment_date=tuesday, hour=10)
+    schedule.book("P0003", age=40, appointment_date=tuesday, hour=11)
+    with pytest.raises(ValueError):
+        schedule.book("P0004", age=40, appointment_date=tuesday, hour=9)
+
+    summary = schedule.get_summary()
+
+    assert summary["total_requests"] == 4
+    assert summary["accepted"] == 3
+    assert summary["rejected"] == 1
+    assert summary["rejection_rate"] == 25.0
+    assert summary["rejection_reasons"] == {"This time slot is already booked": 1}
