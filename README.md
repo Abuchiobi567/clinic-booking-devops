@@ -39,8 +39,8 @@ clinic-booking-devops/
 │   └── booking_demo.py           # sample run that writes logs/booking.log and a summary
 ├── tests/
 │   ├── conftest.py               # shared fixtures (fixed "today" date)
-│   ├── unit/                     # tests for each rule (boundary values) and the release script
-│   └── integration/              # tests for multi-step workflows, metrics and the demo
+│   ├── unit/                     # tests for each rule (boundary values), random-input tests and the release script
+│   └── integration/              # tests for multi-step workflows, metrics, the demo and random request sequences
 ├── scripts/
 │   └── build_release.py          # creates the versioned release ZIP and checksum
 ├── Jenkinsfile                   # CI/CD pipeline (pipeline as code)
@@ -86,10 +86,16 @@ Other useful commands:
 ```bash
 python -m pytest tests/unit -v                                 # unit tests only
 python -m pytest tests/integration -v                          # integration tests only
+python -m pytest -m regression -v                              # tests that guard past bugs
 python -m pytest --cov=src --cov-report=term-missing           # test coverage
 python -m bandit -r src scripts -ll                            # security scan
 python scripts/build_release.py                                # build dist/clinic-booking-<version>.zip
 ```
+
+The suite has 107 tests. Some of them use **Hypothesis**, which creates hundreds of random inputs
+(dates, ages, hours, patient IDs and request sequences) and checks that the rules always hold.
+This found a real bug: a date that also had a time crashed the app. It is now rejected with a
+clear reason (see builds #9 and #10 in `evidence/`).
 
 ---
 

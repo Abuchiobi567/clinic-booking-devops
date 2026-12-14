@@ -3,7 +3,7 @@
 This folder holds the screenshots and logs that show the CI/CD workflow working.
 Build numbers refer to the Jenkins job `clinic-booking-pipeline`.
 
-## The story in seven builds
+## The story in eleven builds
 
 | Build | Result | What happened |
 |-------|--------|---------------|
@@ -14,6 +14,10 @@ Build numbers refer to the Jenkins job `clinic-booking-pipeline`.
 | #5 | Passed | Small pipeline fix: the release now records the Git commit it was built from. |
 | #6 | Passed | 10 new tests for the release script (85 tests in total). Jenkins now checks GitHub every 5 minutes and builds new commits automatically. |
 | #7 | Passed | Started automatically by Jenkins after a push to GitHub ("Started by an SCM change"). |
+| #8 | Passed | More edge-case tests (month end, year end, leap day, hidden characters in IDs). |
+| #9 | Failed | New tests found a real bug: a date that also had a time crashed the app with a `TypeError`. The build stopped at Unit Tests (1 failed, 83 passed) and no release was made. |
+| #10 | Passed | Bug fixed: a date with a time is now rejected with a clear reason. 107 tests passed. Started automatically. |
+| #11 | Passed | Version raised to `1.1.1` for the fix. Release `clinic-booking-1.1.1.zip` and Docker tag `1.1.1` made automatically. |
 
 ## Screenshots
 
@@ -49,6 +53,12 @@ Build numbers refer to the Jenkins job `clinic-booking-pipeline`.
 | 28-rollback-drill.png | Rollback drill: 1.1.0 running, roll back to the 1.0.0 image (68 tests pass, archived ZIP unchanged), then roll forward |
 | 29-jenkins-build-7-started-automatically.png | Build #7: "Started by an SCM change", built automatically after a push to GitHub |
 | 30-jenkins-stages-builds-1-to-7.png | Stages view for all builds: one deliberate failure (#2), then six passing builds |
+| 31-jenkins-build-9-test-results-1-failed.png | Build #9 Tests page: the one failed test for a date with a time |
+| 32-jenkins-build-9-console-datetime-crash.png | Build #9 log: the `TypeError` crash the new test found |
+| 33-jenkins-build-10-fix-started-automatically.png | Build #10: started automatically by the fix commit `44c8e55` |
+| 34-jenkins-build-10-test-results-107-passed.png | Build #10: all 107 tests passed |
+| 35-jenkins-build-11-artifacts-1.1.1.png | Build #11: archived `clinic-booking-1.1.1.zip` and its checksum, started automatically |
+| 36-jenkins-stages-builds-2-to-11.png | Stages view: two red builds (#2 and #9), each followed by a green fix |
 
 ## Logs
 
@@ -56,5 +66,6 @@ Build numbers refer to the Jenkins job `clinic-booking-pipeline`.
 |------|---------------|
 | jenkins-build-2-console.txt | Full console log of the failed build #2 |
 | jenkins-build-5-console.txt | Full console log of the successful build #5 |
+| jenkins-build-9-console.txt | Full console log of the failed build #9 (the date-and-time crash) |
 | booking.log | Log file written by the demo (`python -m src.booking_demo`) |
 | git-commit-history.txt | Commit history, including the feature branch and the merge |

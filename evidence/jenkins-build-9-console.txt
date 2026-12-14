@@ -1,0 +1,249 @@
+Started by an SCM change
+Obtained Jenkinsfile from git https://github.com/Abuchiobi567/clinic-booking-devops.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /Users/john/.jenkins/workspace/clinic-booking-pipeline
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+ > git rev-parse --resolve-git-dir /Users/john/.jenkins/workspace/clinic-booking-pipeline/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url https://github.com/Abuchiobi567/clinic-booking-devops.git # timeout=10
+Fetching upstream changes from https://github.com/Abuchiobi567/clinic-booking-devops.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.56.1'
+ > git fetch --tags --force --progress -- https://github.com/Abuchiobi567/clinic-booking-devops.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+Checking out Revision a1d9f53474e088f389e007b1fd00421970ed7e0f (refs/remotes/origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f a1d9f53474e088f389e007b1fd00421970ed7e0f # timeout=10
+Commit message: "Add failing tests for date-and-time input"
+ > git rev-list --no-walk df0ed58c13931d7d341279d69fd94f32c67de0fb # timeout=10
+[Pipeline] sh
++ git log -1 --oneline
+a1d9f53 Add failing tests for date-and-time input
+[Pipeline] script
+[Pipeline] {
+[Pipeline] readFile
+[Pipeline] sh
++ git rev-parse --short HEAD
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] echo
+Building clinic-booking version 1.1.0, build #9
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Setup Environment)
+[Pipeline] sh
++ rm -rf venv reports dist
+[Pipeline] sh
++ python3 -m venv venv
+[Pipeline] sh
++ venv/bin/python -m pip install --quiet --upgrade pip
+[Pipeline] sh
++ venv/bin/python -m pip install --quiet -r requirements.txt
+[Pipeline] sh
++ venv/bin/python --version
+Python 3.15.2
+[Pipeline] sh
++ mkdir -p reports
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Unit Tests)
+[Pipeline] sh
++ venv/bin/python -m pytest tests/unit -v --junitxml=reports/unit-tests.xml
+============================= test session starts ==============================
+platform darwin -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/john/.jenkins/workspace/clinic-booking-pipeline/venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'ci' -> database=None, deadline=None, print_blob=True, derandomize=True, suppress_health_check=(HealthCheck.too_slow,)
+rootdir: /Users/john/.jenkins/workspace/clinic-booking-pipeline
+configfile: pytest.ini
+plugins: cov-7.1.0, hypothesis-6.173.3
+collecting ... collected 84 items
+
+tests/unit/test_booking_rules.py::test_valid_patient_ids_are_accepted[P0001] PASSED [  1%]
+tests/unit/test_booking_rules.py::test_valid_patient_ids_are_accepted[P1234] PASSED [  2%]
+tests/unit/test_booking_rules.py::test_valid_patient_ids_are_accepted[P9999] PASSED [  3%]
+tests/unit/test_booking_rules.py::test_badly_formatted_patient_ids_are_rejected[P123] PASSED [  4%]
+tests/unit/test_booking_rules.py::test_badly_formatted_patient_ids_are_rejected[P12345] PASSED [  5%]
+tests/unit/test_booking_rules.py::test_badly_formatted_patient_ids_are_rejected[p1234] PASSED [  7%]
+tests/unit/test_booking_rules.py::test_badly_formatted_patient_ids_are_rejected[X1234] PASSED [  8%]
+tests/unit/test_booking_rules.py::test_badly_formatted_patient_ids_are_rejected[P12a4] PASSED [  9%]
+tests/unit/test_booking_rules.py::test_badly_formatted_patient_ids_are_rejected[P 123] PASSED [ 10%]
+tests/unit/test_booking_rules.py::test_badly_formatted_patient_ids_are_rejected[] PASSED [ 11%]
+tests/unit/test_booking_rules.py::test_patient_id_that_is_not_text_is_rejected[None] PASSED [ 13%]
+tests/unit/test_booking_rules.py::test_patient_id_that_is_not_text_is_rejected[1234] PASSED [ 14%]
+tests/unit/test_booking_rules.py::test_ages_inside_the_range_are_accepted[0] PASSED [ 15%]
+tests/unit/test_booking_rules.py::test_ages_inside_the_range_are_accepted[1] PASSED [ 16%]
+tests/unit/test_booking_rules.py::test_ages_inside_the_range_are_accepted[40] PASSED [ 17%]
+tests/unit/test_booking_rules.py::test_ages_inside_the_range_are_accepted[119] PASSED [ 19%]
+tests/unit/test_booking_rules.py::test_ages_inside_the_range_are_accepted[120] PASSED [ 20%]
+tests/unit/test_booking_rules.py::test_ages_just_outside_the_range_are_rejected[-1] PASSED [ 21%]
+tests/unit/test_booking_rules.py::test_ages_just_outside_the_range_are_rejected[121] PASSED [ 22%]
+tests/unit/test_booking_rules.py::test_age_that_is_not_a_whole_number_is_rejected[30.5] PASSED [ 23%]
+tests/unit/test_booking_rules.py::test_age_that_is_not_a_whole_number_is_rejected[30] PASSED [ 25%]
+tests/unit/test_booking_rules.py::test_age_that_is_not_a_whole_number_is_rejected[None] PASSED [ 26%]
+tests/unit/test_booking_rules.py::test_age_that_is_not_a_whole_number_is_rejected[True] PASSED [ 27%]
+tests/unit/test_booking_rules.py::test_hour_boundaries[8-False] PASSED   [ 28%]
+tests/unit/test_booking_rules.py::test_hour_boundaries[9-True] PASSED    [ 29%]
+tests/unit/test_booking_rules.py::test_hour_boundaries[10-True] PASSED   [ 30%]
+tests/unit/test_booking_rules.py::test_hour_boundaries[15-True] PASSED   [ 32%]
+tests/unit/test_booking_rules.py::test_hour_boundaries[16-True] PASSED   [ 33%]
+tests/unit/test_booking_rules.py::test_hour_boundaries[17-False] PASSED  [ 34%]
+tests/unit/test_booking_rules.py::test_hour_that_is_not_a_whole_number_is_rejected[9.5] PASSED [ 35%]
+tests/unit/test_booking_rules.py::test_hour_that_is_not_a_whole_number_is_rejected[9] PASSED [ 36%]
+tests/unit/test_booking_rules.py::test_hour_that_is_not_a_whole_number_is_rejected[None] PASSED [ 38%]
+tests/unit/test_booking_rules.py::test_hour_that_is_not_a_whole_number_is_rejected[False] PASSED [ 39%]
+tests/unit/test_booking_rules.py::test_appointment_today_is_accepted PASSED [ 40%]
+tests/unit/test_booking_rules.py::test_appointment_on_the_last_allowed_day_is_accepted PASSED [ 41%]
+tests/unit/test_booking_rules.py::test_appointment_in_the_past_is_rejected PASSED [ 42%]
+tests/unit/test_booking_rules.py::test_appointment_too_far_ahead_is_rejected PASSED [ 44%]
+tests/unit/test_booking_rules.py::test_appointment_date_that_is_not_a_date_is_rejected[2027-01-12] PASSED [ 45%]
+tests/unit/test_booking_rules.py::test_appointment_date_that_is_not_a_date_is_rejected[None] PASSED [ 46%]
+tests/unit/test_booking_rules.py::test_priority_for_non_urgent_patients[0-PRIORITY] PASSED [ 47%]
+tests/unit/test_booking_rules.py::test_priority_for_non_urgent_patients[4-PRIORITY] PASSED [ 48%]
+tests/unit/test_booking_rules.py::test_priority_for_non_urgent_patients[5-ROUTINE] PASSED [ 50%]
+tests/unit/test_booking_rules.py::test_priority_for_non_urgent_patients[40-ROUTINE] PASSED [ 51%]
+tests/unit/test_booking_rules.py::test_priority_for_non_urgent_patients[64-ROUTINE] PASSED [ 52%]
+tests/unit/test_booking_rules.py::test_priority_for_non_urgent_patients[65-PRIORITY] PASSED [ 53%]
+tests/unit/test_booking_rules.py::test_priority_for_non_urgent_patients[120-PRIORITY] PASSED [ 54%]
+tests/unit/test_booking_rules.py::test_urgent_cases_are_always_urgent[4] PASSED [ 55%]
+tests/unit/test_booking_rules.py::test_urgent_cases_are_always_urgent[40] PASSED [ 57%]
+tests/unit/test_booking_rules.py::test_urgent_cases_are_always_urgent[65] PASSED [ 58%]
+tests/unit/test_booking_rules.py::test_priority_rejects_an_invalid_age PASSED [ 59%]
+tests/unit/test_booking_rules.py::test_priority_rejects_an_urgent_flag_that_is_not_true_or_false[yes] PASSED [ 60%]
+tests/unit/test_booking_rules.py::test_priority_rejects_an_urgent_flag_that_is_not_true_or_false[1] PASSED [ 61%]
+tests/unit/test_booking_rules.py::test_priority_rejects_an_urgent_flag_that_is_not_true_or_false[None] PASSED [ 63%]
+tests/unit/test_booking_rules.py::test_weekday_next_to_a_weekend_is_accepted[4-Friday] PASSED [ 64%]
+tests/unit/test_booking_rules.py::test_weekday_next_to_a_weekend_is_accepted[7-Monday] PASSED [ 65%]
+tests/unit/test_booking_rules.py::test_weekend_appointment_is_rejected[5-Saturday] PASSED [ 66%]
+tests/unit/test_booking_rules.py::test_weekend_appointment_is_rejected[6-Sunday] PASSED [ 67%]
+tests/unit/test_booking_rules.py::test_dates_across_month_year_and_leap_day_are_accepted[today0-appointment_date0] PASSED [ 69%]
+tests/unit/test_booking_rules.py::test_dates_across_month_year_and_leap_day_are_accepted[today1-appointment_date1] PASSED [ 70%]
+tests/unit/test_booking_rules.py::test_dates_across_month_year_and_leap_day_are_accepted[today2-appointment_date2] PASSED [ 71%]
+tests/unit/test_booking_rules.py::test_dates_across_month_year_and_leap_day_are_accepted[today3-appointment_date3] PASSED [ 72%]
+tests/unit/test_booking_rules.py::test_day_after_the_window_across_a_year_end_is_rejected PASSED [ 73%]
+tests/unit/test_booking_rules.py::test_patient_ids_with_hidden_or_look_alike_characters_are_rejected[ P1234] PASSED [ 75%]
+tests/unit/test_booking_rules.py::test_patient_ids_with_hidden_or_look_alike_characters_are_rejected[P1234 ] PASSED [ 76%]
+tests/unit/test_booking_rules.py::test_patient_ids_with_hidden_or_look_alike_characters_are_rejected[P123\n] PASSED [ 77%]
+tests/unit/test_booking_rules.py::test_patient_ids_with_hidden_or_look_alike_characters_are_rejected[P12 4] PASSED [ 78%]
+tests/unit/test_booking_rules.py::test_patient_ids_with_hidden_or_look_alike_characters_are_rejected[P\u0661\u0662\u0663\u0664] PASSED [ 79%]
+tests/unit/test_booking_rules.py::test_patient_ids_with_hidden_or_look_alike_characters_are_rejected[\uff301234] PASSED [ 80%]
+tests/unit/test_booking_rules.py::test_date_with_a_time_is_rejected_with_a_clear_reason FAILED [ 82%]
+tests/unit/test_build_release.py::test_a_valid_version_is_read PASSED    [ 83%]
+tests/unit/test_build_release.py::test_packaging_stops_for_a_badly_formed_version[1.0] PASSED [ 84%]
+tests/unit/test_build_release.py::test_packaging_stops_for_a_badly_formed_version[v1.0.0] PASSED [ 85%]
+tests/unit/test_build_release.py::test_packaging_stops_for_a_badly_formed_version[1.0.x] PASSED [ 86%]
+tests/unit/test_build_release.py::test_packaging_stops_for_a_badly_formed_version[1.0.0.0] PASSED [ 88%]
+tests/unit/test_build_release.py::test_packaging_stops_for_a_badly_formed_version[] PASSED [ 89%]
+tests/unit/test_build_release.py::test_release_info_records_the_jenkins_build_and_git_commit PASSED [ 90%]
+tests/unit/test_build_release.py::test_release_info_outside_jenkins_says_local_and_unknown PASSED [ 91%]
+tests/unit/test_build_release.py::test_zip_contains_the_release_files_and_release_info PASSED [ 92%]
+tests/unit/test_build_release.py::test_checksum_file_matches_the_zip PASSED [ 94%]
+tests/unit/test_rule_properties.py::test_every_date_gets_the_decision_the_rules_require PASSED [ 95%]
+tests/unit/test_rule_properties.py::test_only_ages_from_0_to_120_are_accepted PASSED [ 96%]
+tests/unit/test_rule_properties.py::test_only_hours_from_9_to_16_are_accepted PASSED [ 97%]
+tests/unit/test_rule_properties.py::test_only_p_followed_by_4_plain_digits_is_accepted PASSED [ 98%]
+tests/unit/test_rule_properties.py::test_priority_always_follows_the_clinic_order PASSED [100%]
+
+=================================== FAILURES ===================================
+____________ test_date_with_a_time_is_rejected_with_a_clear_reason _____________
+
+today = datetime.date(2027, 1, 11)
+
+    @pytest.mark.regression
+    def test_date_with_a_time_is_rejected_with_a_clear_reason(today):
+        # Web forms and databases often send a date and time. In Python a datetime is
+        # also a date, so it passed the type check and then crashed with a TypeError.
+        appointment = datetime(2027, 1, 12, 10, 0)
+    
+        with pytest.raises(ValueError, match="date without a time"):
+>           validate_appointment_date(appointment, today)
+
+tests/unit/test_booking_rules.py:215: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+appointment_date = datetime.datetime(2027, 1, 12, 10, 0)
+today = datetime.date(2027, 1, 11)
+
+    def validate_appointment_date(appointment_date, today):
+        """
+        Check the appointment date against today's date.
+        'today' is passed in so tests can use a fixed date instead of the real clock.
+        """
+        if not isinstance(appointment_date, date):
+            raise ValueError("Appointment date must be a date")
+    
+>       if appointment_date < today:
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: '<' not supported between instances of 'datetime.datetime' and 'datetime.date'
+
+src/booking_rules.py:86: TypeError
+- generated xml file: /Users/john/.jenkins/workspace/clinic-booking-pipeline/reports/unit-tests.xml -
+=========================== short test summary info ============================
+FAILED tests/unit/test_booking_rules.py::test_date_with_a_time_is_rejected_with_a_clear_reason - TypeError: '<' not supported between instances of 'datetime.datetime' and 'datetime.date'
+========================= 1 failed, 83 passed in 1.65s =========================
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Integration Tests)
+Stage "Integration Tests" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Coverage Gate)
+Stage "Coverage Gate" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Security Scan)
+Stage "Security Scan" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Package Release)
+Stage "Package Release" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Archive Release)
+Stage "Archive Release" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Docker Build and Run)
+Stage "Docker Build and Run" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] junit
+Recording test results
+[Checks API] No suitable checks publisher found.
+[Pipeline] archiveArtifacts
+Archiving artifacts
+[Pipeline] echo
+FAILED: open Stage View to find the first failed stage, then read its console log.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+ERROR: script returned exit code 1
+Finished: FAILURE
