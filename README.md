@@ -39,7 +39,7 @@ clinic-booking-devops/
 │   └── booking_demo.py           # sample run that writes logs/booking.log and a summary
 ├── tests/
 │   ├── conftest.py               # shared fixtures (fixed "today" date)
-│   ├── unit/                     # tests for each rule, including boundary values
+│   ├── unit/                     # tests for each rule (boundary values) and the release script
 │   └── integration/              # tests for multi-step workflows, metrics and the demo
 ├── scripts/
 │   └── build_release.py          # creates the versioned release ZIP and checksum
@@ -115,7 +115,9 @@ Create a **Pipeline** job in Jenkins and set:
 - **Branch Specifier:** `*/main`
 - **Script Path:** `Jenkinsfile`
 
-Then click **Build Now**. The pipeline runs these stages in order:
+Click **Build Now** once. After that first run, Jenkins checks GitHub every 5 minutes
+(`pollSCM` in the Jenkinsfile) and builds every new commit automatically. The pipeline runs these
+stages in order:
 
 | # | Stage | Purpose | Evidence |
 |---|-------|---------|----------|
@@ -141,7 +143,15 @@ and `venv/bin/python` with `venv\Scripts\python`.
 
 - Each successful build archives `clinic-booking-<version>.zip` and builds two image tags:
   `clinic-booking:<version>` and `clinic-booking:build-<number>`.
-- To roll back, run the image tag or download the archived ZIP from the last good build.
+- To roll back, run the image tag or download the archived ZIP from the last good build:
+
+```bash
+docker run --rm clinic-booking:1.0.0 cat VERSION                 # previous version is still available
+docker run --rm clinic-booking:1.0.0 python -m pytest -q         # and still passes its tests
+```
+
+  The rollback drill in `evidence/28-rollback-drill.png` shows a switch from 1.1.0 back to 1.0.0
+  and forward again.
 - Each ZIP has a `release-info.txt` with the version, Jenkins build number and Git commit, so any
   release can be traced back to the exact code that produced it.
 

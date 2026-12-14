@@ -12,6 +12,7 @@ Build numbers refer to the Jenkins job `clinic-booking-pipeline`.
 | #3 | Passed | Weekend rule added. All 68 tests passed. |
 | #4 | Passed | Pull request #1 merged. Release `1.1.0` archived with 75 tests passing. |
 | #5 | Passed | Small pipeline fix: the release now records the Git commit it was built from. |
+| #6 | Passed | 10 new tests for the release script (85 tests in total). Jenkins now checks GitHub every 5 minutes and builds new commits automatically. |
 
 ## Screenshots
 
@@ -42,6 +43,9 @@ Build numbers refer to the Jenkins job `clinic-booking-pipeline`.
 | 23-monitoring-demo-log-and-alert.png | Demo run: every decision logged, summary metrics and the ALERT line |
 | 24-release-checksum-before-commit-fix.png | Build #4 release: checksum OK, but the Git commit was recorded as `unknown` |
 | 25-release-checksum-after-commit-fix.png | Build #5 release: checksum OK and Git commit `7a3475c` recorded |
+| 26-jenkins-build-6-test-results-85-passed.png | Build #6: 85 tests passed, including 10 new tests for the release script |
+| 27-jenkins-test-trend-and-git-polling.png | Test trend for builds #1 to #6 (the dip is failed build #2) and the Git Polling Log that starts builds automatically |
+| 28-rollback-drill.png | Rollback drill: 1.1.0 running, roll back to the 1.0.0 image (68 tests pass, archived ZIP unchanged), then roll forward |
 
 ## Logs
 
