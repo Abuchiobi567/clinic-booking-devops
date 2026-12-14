@@ -7,7 +7,7 @@ that is left behind and the log messages that are written.
 """
 
 import logging
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 
 import pytest
 
@@ -119,6 +119,36 @@ def test_decisions_are_logged_without_raw_input(schedule, tuesday, caplog):
     assert "Booking rejected: Patient ID must be P followed by 4 digits" in caplog.text
     # The rejected input looked like a real name; it must not appear in the log
     assert "Jane Smith" not in caplog.text
+
+
+def test_patient_can_rebook_the_same_day_after_cancelling(schedule, tuesday):
+    first = schedule.book("P0001", age=40, appointment_date=tuesday, hour=9)
+    schedule.cancel(first["reference"])
+
+    second = schedule.book("P0001", age=40, appointment_date=tuesday, hour=11)
+
+    assert schedule.get_bookings_for_day(tuesday) == [second]
+
+
+def test_cancelling_the_same_booking_twice_is_rejected(schedule, tuesday):
+    booking = schedule.book("P0001", age=40, appointment_date=tuesday, hour=9)
+    schedule.cancel(booking["reference"])
+
+    with pytest.raises(ValueError, match="not found"):
+        schedule.cancel(booking["reference"])
+
+
+@pytest.mark.regression
+def test_date_with_a_time_is_rejected_logged_and_counted(schedule, caplog):
+    # Before the fix this crashed with a TypeError, so the request was never
+    # logged or counted and the rejection rate missed it.
+    caplog.set_level(logging.WARNING)
+
+    with pytest.raises(ValueError, match="date without a time"):
+        schedule.book("P0001", age=40, appointment_date=datetime(2027, 1, 12, 10, 0), hour=10)
+
+    assert "Booking rejected: Appointment date must be a date without a time" in caplog.text
+    assert schedule.get_summary()["rejected"] == 1
 
 
 # ---------- Monitoring summary ----------

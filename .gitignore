@@ -6,6 +6,7 @@ venv/
 
 # Test and coverage output
 .pytest_cache/
+.hypothesis/
 .coverage
 reports/
 

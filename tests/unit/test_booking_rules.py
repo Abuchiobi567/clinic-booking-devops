@@ -5,7 +5,7 @@ Expected results come from the clinic requirements, not from the current code.
 Each rule is tested with normal values, boundary values and invalid input.
 """
 
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 
 import pytest
 
@@ -168,3 +168,48 @@ def test_weekend_appointment_is_rejected(today, days_ahead, day_name):
     weekend_day = today + timedelta(days=days_ahead)
     with pytest.raises(ValueError, match="closed at weekends"):
         validate_appointment_date(weekend_day, today)
+
+
+# ---------- Dates across month end, year end and a leap day ----------
+
+@pytest.mark.parametrize("today, appointment_date", [
+    (date(2027, 1, 29), date(2027, 2, 1)),    # Friday to Monday across a month end
+    (date(2026, 12, 31), date(2027, 1, 4)),   # across a year end
+    (date(2026, 12, 31), date(2027, 1, 28)),  # last allowed day (28 days) in the new year
+    (date(2028, 2, 28), date(2028, 2, 29)),   # leap day (a Tuesday)
+])
+def test_dates_across_month_year_and_leap_day_are_accepted(today, appointment_date):
+    assert validate_appointment_date(appointment_date, today) is True
+
+
+def test_day_after_the_window_across_a_year_end_is_rejected():
+    # 31 Dec 2026 + 29 days = Friday 29 Jan 2027, one day too far
+    with pytest.raises(ValueError, match="within 28 days"):
+        validate_appointment_date(date(2027, 1, 29), date(2026, 12, 31))
+
+
+# ---------- Patient IDs with hidden or look-alike characters ----------
+
+@pytest.mark.parametrize("patient_id", [
+    " P1234",     # leading space
+    "P1234 ",     # trailing space
+    "P123\n",     # newline
+    "P12 4",      # space in the middle
+    "P\u0661\u0662\u0663\u0664",  # Arabic-Indic digits that look like numbers
+    "\uff301234",  # full-width letter P
+])
+def test_patient_ids_with_hidden_or_look_alike_characters_are_rejected(patient_id):
+    with pytest.raises(ValueError, match="P followed by 4 digits"):
+        validate_patient_id(patient_id)
+
+
+# ---------- Date with a time (defect found by robustness testing) ----------
+
+@pytest.mark.regression
+def test_date_with_a_time_is_rejected_with_a_clear_reason(today):
+    # Web forms and databases often send a date and time. In Python a datetime is
+    # also a date, so it passed the type check and then crashed with a TypeError.
+    appointment = datetime(2027, 1, 12, 10, 0)
+
+    with pytest.raises(ValueError, match="date without a time"):
+        validate_appointment_date(appointment, today)
