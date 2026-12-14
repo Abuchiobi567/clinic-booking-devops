@@ -16,6 +16,12 @@ pipeline {
         skipDefaultCheckout(true)
     }
 
+    triggers {
+        // Check GitHub every 5 minutes and build automatically when there is a new commit
+        // (a webhook would be instant, but GitHub cannot reach a Jenkins running on a laptop)
+        pollSCM('H/5 * * * *')
+    }
+
     environment {
         APP_NAME = 'clinic-booking'
         PYTHON = 'venv/bin/python'
