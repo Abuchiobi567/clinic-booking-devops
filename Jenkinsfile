@@ -30,6 +30,8 @@ pipeline {
                 script {
                     // Read the release version once so later stages can use it
                     env.APP_VERSION = readFile('VERSION').trim()
+                    // Save the exact commit so the release ZIP can record it
+                    env.GIT_COMMIT = sh(script: 'git rev-parse --short HEAD', returnStdout: true).trim()
                 }
                 echo "Building ${APP_NAME} version ${APP_VERSION}, build #${BUILD_NUMBER}"
             }
