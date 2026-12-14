@@ -18,6 +18,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy only the files needed to run and test the component
 COPY pytest.ini VERSION ./
 COPY src ./src
+COPY scripts ./scripts
 COPY tests ./tests
 
 # Security: run as a normal user instead of root (least privilege)
