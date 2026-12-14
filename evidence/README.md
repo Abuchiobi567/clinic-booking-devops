@@ -3,7 +3,7 @@
 This folder holds the screenshots and logs that show the CI/CD workflow working.
 Build numbers refer to the Jenkins job `clinic-booking-pipeline`.
 
-## The story in five builds
+## The story in seven builds
 
 | Build | Result | What happened |
 |-------|--------|---------------|
@@ -13,6 +13,7 @@ Build numbers refer to the Jenkins job `clinic-booking-pipeline`.
 | #4 | Passed | Pull request #1 merged. Release `1.1.0` archived with 75 tests passing. |
 | #5 | Passed | Small pipeline fix: the release now records the Git commit it was built from. |
 | #6 | Passed | 10 new tests for the release script (85 tests in total). Jenkins now checks GitHub every 5 minutes and builds new commits automatically. |
+| #7 | Passed | Started automatically by Jenkins after a push to GitHub ("Started by an SCM change"). |
 
 ## Screenshots
 
@@ -46,6 +47,8 @@ Build numbers refer to the Jenkins job `clinic-booking-pipeline`.
 | 26-jenkins-build-6-test-results-85-passed.png | Build #6: 85 tests passed, including 10 new tests for the release script |
 | 27-jenkins-test-trend-and-git-polling.png | Test trend for builds #1 to #6 (the dip is failed build #2) and the Git Polling Log that starts builds automatically |
 | 28-rollback-drill.png | Rollback drill: 1.1.0 running, roll back to the 1.0.0 image (68 tests pass, archived ZIP unchanged), then roll forward |
+| 29-jenkins-build-7-started-automatically.png | Build #7: "Started by an SCM change", built automatically after a push to GitHub |
+| 30-jenkins-stages-builds-1-to-7.png | Stages view for all builds: one deliberate failure (#2), then six passing builds |
 
 ## Logs
 
