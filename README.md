@@ -96,9 +96,9 @@ python scripts/build_release.py                                # build dist/clin
 ## 5. Run with Docker
 
 ```bash
-docker build -t clinic-booking:1.1.0 .
-docker run --rm clinic-booking:1.1.0                          # run the tests
-docker run --rm clinic-booking:1.1.0 python -m src.booking_demo   # run the demo
+docker build -t clinic-booking:1.1.1 .
+docker run --rm clinic-booking:1.1.1                          # run the tests
+docker run --rm clinic-booking:1.1.1 python -m src.booking_demo   # run the demo
 ```
 
 The container runs the full test suite inside a fixed Python 3.11 environment, as a non-root user.
