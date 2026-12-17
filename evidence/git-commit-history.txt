@@ -1,3 +1,5 @@
+* bba905b Add demo tests to reach full code coverage
+* 0d53760 Add evidence for build 13 and the 1.1.2 release
 * af1438d Use UK time in the Docker container and bump version to 1.1.2
 * 843377d Add evidence for builds 9 to 11 and the 1.1.1 release
 * dab3634 Bump version to 1.1.1 for the date-and-time fix

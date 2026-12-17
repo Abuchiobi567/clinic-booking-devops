@@ -3,7 +3,7 @@
 This folder holds the screenshots and logs that show the CI/CD workflow working.
 Build numbers refer to the Jenkins job `clinic-booking-pipeline`.
 
-## The story in thirteen builds
+## The story in fifteen builds
 
 | Build | Result | What happened |
 |-------|--------|---------------|
@@ -20,6 +20,8 @@ Build numbers refer to the Jenkins job `clinic-booking-pipeline`.
 | #11 | Passed | Version raised to `1.1.1` for the fix. Release `clinic-booking-1.1.1.zip` and Docker tag `1.1.1` made automatically. |
 | #12 | Passed | Evidence for builds #9 to #11 added. Started automatically. |
 | #13 | Passed | The Docker container now uses UK time, so "today" is the clinic's date in summer too. 2 new tests (109 in total). Release `1.1.2` made automatically. |
+| #14 | Passed | Evidence for build #13 added. Started automatically. |
+| #15 | Passed | 3 new tests for the demo (112 in total). Code coverage reached 100%. |
 
 ## Screenshots
 
@@ -63,6 +65,9 @@ Build numbers refer to the Jenkins job `clinic-booking-pipeline`.
 | 36-jenkins-stages-builds-2-to-11.png | Stages view: two red builds (#2 and #9), each followed by a green fix |
 | 37-jenkins-build-13-artifacts-1.1.2-uk-time.png | Build #13: archived `clinic-booking-1.1.2.zip` after the UK time fix, started automatically |
 | 38-jenkins-stages-builds-4-to-13.png | Stages view for builds #4 to #13: only #9 failed, and every build since has passed |
+| 39-jenkins-build-15-test-results-112-passed.png | Build #15: all 112 tests passed (86 unit, 26 integration) |
+| 40-jenkins-build-15-all-stages-passed.png | Build #15: every stage passed, started automatically |
+| 41-jenkins-coverage-gate-100-percent.png | Coverage Gate in build #15: 100% of the code in `src` tested (minimum 90%) |
 
 ## Logs
 
