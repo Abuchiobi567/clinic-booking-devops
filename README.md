@@ -92,7 +92,7 @@ python -m bandit -r src scripts -ll                            # security scan
 python scripts/build_release.py                                # build dist/clinic-booking-<version>.zip
 ```
 
-The suite has 107 tests. Some of them use **Hypothesis**, which creates hundreds of random inputs
+The suite has 109 tests. Some of them use **Hypothesis**, which creates hundreds of random inputs
 (dates, ages, hours, patient IDs and request sequences) and checks that the rules always hold.
 This found a real bug: a date that also had a time crashed the app. It is now rejected with a
 clear reason (see builds #9 and #10 in `evidence/`).
@@ -102,12 +102,14 @@ clear reason (see builds #9 and #10 in `evidence/`).
 ## 5. Run with Docker
 
 ```bash
-docker build -t clinic-booking:1.1.1 .
-docker run --rm clinic-booking:1.1.1                          # run the tests
-docker run --rm clinic-booking:1.1.1 python -m src.booking_demo   # run the demo
+docker build -t clinic-booking:1.1.2 .
+docker run --rm clinic-booking:1.1.2                          # run the tests
+docker run --rm clinic-booking:1.1.2 python -m src.booking_demo   # run the demo
 ```
 
 The container runs the full test suite inside a fixed Python 3.11 environment, as a non-root user.
+It is set to UK time (`TZ=Europe/London`), so "today" is the clinic's date all year, including
+summer time (BST).
 The same result on every machine shows the build is reproducible.
 
 ---

@@ -9,6 +9,10 @@ FROM python:3.11-slim
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
+# Use UK time (GMT in winter, BST in summer) so "today" is the clinic's date.
+# Without this the container uses UTC, which is one hour behind the UK in summer.
+ENV TZ=Europe/London
+
 WORKDIR /app
 
 # Install dependencies first so Docker can reuse this layer when only code changes
