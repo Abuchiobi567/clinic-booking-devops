@@ -92,8 +92,9 @@ python -m bandit -r src scripts -ll                            # security scan
 python scripts/build_release.py                                # build dist/clinic-booking-<version>.zip
 ```
 
-The suite has 109 tests. Some of them use **Hypothesis**, which creates hundreds of random inputs
-(dates, ages, hours, patient IDs and request sequences) and checks that the rules always hold.
+The suite has 112 tests and covers 100% of the code in `src`. Some of them use **Hypothesis**,
+which creates hundreds of random inputs (dates, ages, hours, patient IDs and request sequences)
+and checks that the rules always hold.
 This found a real bug: a date that also had a time crashed the app. It is now rejected with a
 clear reason (see builds #9 and #10 in `evidence/`).
 
