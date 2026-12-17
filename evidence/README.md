@@ -3,7 +3,7 @@
 This folder holds the screenshots and logs that show the CI/CD workflow working.
 Build numbers refer to the Jenkins job `clinic-booking-pipeline`.
 
-## The story in eleven builds
+## The story in thirteen builds
 
 | Build | Result | What happened |
 |-------|--------|---------------|
@@ -18,6 +18,8 @@ Build numbers refer to the Jenkins job `clinic-booking-pipeline`.
 | #9 | Failed | New tests found a real bug: a date that also had a time crashed the app with a `TypeError`. The build stopped at Unit Tests (1 failed, 83 passed) and no release was made. |
 | #10 | Passed | Bug fixed: a date with a time is now rejected with a clear reason. 107 tests passed. Started automatically. |
 | #11 | Passed | Version raised to `1.1.1` for the fix. Release `clinic-booking-1.1.1.zip` and Docker tag `1.1.1` made automatically. |
+| #12 | Passed | Evidence for builds #9 to #11 added. Started automatically. |
+| #13 | Passed | The Docker container now uses UK time, so "today" is the clinic's date in summer too. 2 new tests (109 in total). Release `1.1.2` made automatically. |
 
 ## Screenshots
 
@@ -59,6 +61,8 @@ Build numbers refer to the Jenkins job `clinic-booking-pipeline`.
 | 34-jenkins-build-10-test-results-107-passed.png | Build #10: all 107 tests passed |
 | 35-jenkins-build-11-artifacts-1.1.1.png | Build #11: archived `clinic-booking-1.1.1.zip` and its checksum, started automatically |
 | 36-jenkins-stages-builds-2-to-11.png | Stages view: two red builds (#2 and #9), each followed by a green fix |
+| 37-jenkins-build-13-artifacts-1.1.2-uk-time.png | Build #13: archived `clinic-booking-1.1.2.zip` after the UK time fix, started automatically |
+| 38-jenkins-stages-builds-4-to-13.png | Stages view for builds #4 to #13: only #9 failed, and every build since has passed |
 
 ## Logs
 
